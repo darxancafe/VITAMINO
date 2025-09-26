@@ -1,0 +1,150 @@
+{
+    "Next Page": {
+      "prefix": "npage",
+      "body": [
+        "\"use client\";",
+        "",
+        "import React from \"react\";",
+        "",
+        "export default function Page() {",
+        "  return (",
+        "    <div className=\"p-6\">",
+        "      <h1 className=\"text-2xl font-bold\">$1</h1>",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "description": "Новый client page component"
+    },
+  
+    "Next Layout": {
+      "prefix": "nlayout",
+      "body": [
+        "import React from \"react\";",
+        "",
+        "export default function Layout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <div className=\"min-h-screen bg-gray-50\">",
+        "      {children}",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "description": "Layout для app router"
+    },
+  
+    "Client Component": {
+      "prefix": "nclient",
+      "body": [
+        "\"use client\";",
+        "",
+        "import React from \"react\";",
+        "",
+        "export default function $1() {",
+        "  return (",
+        "    <div className=\"p-4 border rounded-xl\">",
+        "      $2",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "description": "Базовый клиентский компонент"
+    },
+  
+    "Server Component": {
+      "prefix": "nserver",
+      "body": [
+        "import React from \"react\";",
+        "",
+        "export default async function $1() {",
+        "  return (",
+        "    <div className=\"p-4\">",
+        "      $2",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "description": "Базовый серверный компонент"
+    },
+  
+    "API Route Handler": {
+      "prefix": "napi",
+      "body": [
+        "import { NextResponse } from \"next/server\";",
+        "",
+        "export async function GET() {",
+        "  return NextResponse.json({ message: \"Hello API\" });",
+        "}",
+        "",
+        "export async function POST(req: Request) {",
+        "  const body = await req.json();",
+        "  return NextResponse.json({ received: body });",
+        "}"
+      ],
+      "description": "Route handler для API"
+    },
+  
+    "Link": {
+      "prefix": "nlink",
+      "body": [
+        "import Link from \"next/link\";",
+        "",
+        "<Link href=\"$1\" className=\"text-blue-600 hover:underline\">$2</Link>"
+      ],
+      "description": "Ссылка через next/link"
+    },
+  
+    "Image": {
+      "prefix": "nimage",
+      "body": [
+        "import Image from \"next/image\";",
+        "",
+        "<Image src=\"$1\" alt=\"$2\" width={$3} height={$4} className=\"rounded-xl\" />"
+      ],
+      "description": "Картинка через next/image"
+    },
+  
+    "Server Action": {
+      "prefix": "naction",
+      "body": [
+        "\"use server\";",
+        "",
+        "export async function $1(formData: FormData) {",
+        "  const value = formData.get(\"$2\");",
+        "  console.log(value);",
+        "  return { success: true };",
+        "}"
+      ],
+      "description": "Server Action"
+    },
+  
+    "useState Hook": {
+      "prefix": "usestate",
+      "body": [
+        "const [$1, set$1] = React.useState<$2>($3);"
+      ],
+      "description": "React useState hook"
+    },
+  
+    "useEffect Hook": {
+      "prefix": "useeffect",
+      "body": [
+        "React.useEffect(() => {",
+        "  $1",
+        "}, [$2]);"
+      ],
+      "description": "React useEffect hook"
+    },
+  
+    "Suspense Wrapper": {
+      "prefix": "nsuspense",
+      "body": [
+        "import React, { Suspense } from \"react\";",
+        "",
+        "<Suspense fallback={<div>Loading...</div>}>",
+        "  <$1 />",
+        "</Suspense>"
+      ],
+      "description": "React Suspense wrapper"
+    }
+  }

@@ -1,0 +1,4 @@
+{   
+    "rules": ["./rules.md"],
+    "checkWithContext7": true
+}

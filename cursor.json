@@ -1,0 +1,34 @@
+{
+  "projectRules": [
+    "Next.js 15.x (App Router)",
+    "React 19",
+    "Turbopack",
+    "TypeScript",
+    "TailwindCSS",
+    "Apollo Client 4.0 (GraphQL)",
+    "Zustand (state management)",
+    "Использовать только /app router",
+    "Не использовать /pages",
+    "Клиентские компоненты: 'use client'",
+    "Серверные компоненты: без 'use client'",
+    "Только Server Actions, без getServerSideProps/getStaticProps",
+    "Навигация через next/link",
+    "Изображения через next/image",
+    "Стили — TailwindCSS (без CSS Modules)",
+    "Ошибка useContext → добавить 'use client'",
+    "Webpack не нужен (только Turbopack)",
+    "Импорты через @/",
+    "ApolloProvider подключать в app/layout.tsx (client)",
+    "Apollo Client конфиг в /lib/apollo-client.ts",
+    "Zustand сторы хранить в /store/",
+    "Zustand использовать для локального UI state (модалки, фильтры, тема)"
+  ],
+  "docLinks": [
+    "https://nextjs.org/docs",
+    "https://www.apollographql.com/docs/react/",
+    "https://docs.pmnd.rs/zustand/getting-started/introduction"
+  ],
+  "rules": [
+    "./.cursorrules"
+  ]
+}

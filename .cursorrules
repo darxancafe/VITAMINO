@@ -1,0 +1,47 @@
+# Project Rules
+
+Мы используем:
+- Next.js 15.x (App Router)
+- React 19
+- Turbopack
+- TypeScript
+- TailwindCSS
+- Apollo Client 4.0 (GraphQL)
+- Zustand (state management)
+
+# Общие правила
+- Используй только App Router (`app/`).
+- Не используй `pages/` и устаревшие роуты.
+- В каждом клиентском компоненте обязательно добавляй `"use client"`.
+- Для серверных компонентов — без `"use client"`.
+- Используй **Server Actions** и `async/await`, а не `getServerSideProps/getStaticProps` (они устарели).
+- Используй React 19 синтаксис (Server Components, Suspense и т.д.).
+- Для навигации всегда `next/link`.
+- Для изображений всегда `next/image`.
+- Для стилей — TailwindCSS (никаких CSS Modules).
+- Если видишь ошибку `"Cannot read properties of null (reading 'useContext')"` → значит компонент должен быть клиентским, добавь `"use client"`.
+- Для сборки всегда учитывать, что используется **Turbopack** (webpack-конфиги не нужны).
+- Импорты — относительные или абсолютные из `@/` (через `tsconfig.json` paths).
+- Код всегда должен быть современный, без устаревших API.
+
+# Apollo Client
+- Используй **Apollo Client 4.0** для работы с GraphQL.
+- Клиент и провайдер выноси в отдельный модуль (например `lib/apollo-client.ts`).
+- Подключай `ApolloProvider` в `app/layout.tsx` (как клиентский компонент).
+- Для кэширования используй встроенный InMemoryCache.
+- Хуки пишем через `useQuery`, `useMutation`.
+
+# Zustand
+- Используй **zustand** для управления локальным состоянием (например, UI, фильтры, модалки).
+- Все сторы храни в папке `store/`.
+- Создавай легковесные сторы (без лишних зависимостей).
+- Для сложной логики — используй middleware (persist, devtools).
+
+# Важное правило
+- **Все решения проверяй через Context7 MCP.**
+- Если есть сомнения — сверяй с документацией Next.js 15:  
+  https://nextjs.org/docs
+- Если касается GraphQL → сверяй с Apollo Docs:  
+  https://www.apollographql.com/docs/react/
+- Если касается Zustand → сверяй с Zustand Docs:  
+  https://docs.pmnd.rs/zustand/getting-started/introduction
