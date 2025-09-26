@@ -1,149 +1,229 @@
-# VITAMINO Store - Next.js E-commerce с AI Агентом
+# 🛍️ VITAMINO Storefront
 
-Современный интернет-магазин с интегрированным AI агентом, построенный с использованием Next.js 15, Apollo Client, Zustand, и LangGraph.
+Современный интернет-магазин витаминов и БАДов, построенный на Next.js 15 с React 19, TypeScript и TailwindCSS.
 
-## 🚀 Технологии
+## ✨ Особенности
 
-- **Next.js 15** - React фреймворк с App Router
-- **TypeScript** - Типизированный JavaScript
-- **Tailwind CSS 4** - Utility-first CSS фреймворк
-- **ShadCN/UI** - Современные UI компоненты
-- **Apollo Client 4** - GraphQL клиент
-- **Zustand** - Легковесное управление состоянием
-- **LangGraph** - Фреймворк для создания AI агентов
-- **OpenAI GPT-4** - Языковая модель для AI агента
-- **Zod** - Валидация схем данных
-- **WPGraphQL + WooCommerce** - Backend для продуктов
+- 🚀 **Next.js 15** с App Router и React 19
+- 🎨 **TailwindCSS v4** с кастомными цветами
+- 🔍 **Умный поиск** с GraphQL и fallback на mock данные
+- 🛒 **Корзина и избранное** с Zustand state management
+- 📱 **Адаптивный дизайн** для всех устройств
+- 🔐 **Аутентификация** через Clerk
+- 🎯 **WooCommerce интеграция** через GraphQL
+- 🎨 **TT-Neoris шрифты** для брендинга
 
-## 📦 Установка
+## 🛠️ Технологии
+
+### Frontend
+- **Next.js 15** - React фреймворк
+- **React 19** - UI библиотека
+- **TypeScript** - типизация
+- **TailwindCSS v4** - стилизация
+- **TanStack Query** - серверное состояние
+- **Zustand** - клиентское состояние
+
+### Backend & API
+- **WooCommerce GraphQL** - каталог товаров
+- **Clerk** - аутентификация
+- **graphql-request** - GraphQL клиент
+
+### UI Components
+- **shadcn/ui** - компоненты
+- **Lucide React** - иконки
+- **Radix UI** - примитивы
+
+## 🎨 Дизайн система
+
+### Цвета
+- **Vitacyan**: `#009FE3` - основной синий
+- **Vitacrimson**: `#f62658` - акцентный красный  
+- **Vitablue**: `#265bf6` - дополнительный синий
+
+### Шрифты
+- **TT-Neoris** - основной шрифт (Regular, Medium, DemiBold)
+
+## 🚀 Быстрый старт
+
+### Установка
 
 ```bash
-# Установка зависимостей
-pnpm install
+# Клонирование репозитория
+git clone https://github.com/darxancafe/vitamino-storefront.git
+cd vitamino-storefront
 
-# Запуск в режиме разработки
+# Установка зависимостей
+npm install
+# или
+pnpm install
+```
+
+### Переменные окружения
+
+Создайте файл `.env.local`:
+
+```env
+# GraphQL
+NEXT_PUBLIC_GRAPHQL_ENDPOINT=http://vitamino.local/graphql
+NEXT_PUBLIC_GRAPHQL_TOKEN=your_token_here
+
+# Clerk Authentication
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_key
+CLERK_SECRET_KEY=your_clerk_secret
+
+# Telegram Bot (опционально)
+TELEGRAM_BOT_TOKEN=your_bot_token
+TELEGRAM_WEBHOOK_URL=your_webhook_url
+```
+
+### Запуск
+
+```bash
+# Разработка
+npm run dev
+# или
 pnpm dev
 
-# Сборка для продакшена
+# Сборка
+npm run build
+# или
 pnpm build
 
-# Запуск продакшен сборки
+# Продакшн
+npm start
+# или
 pnpm start
 ```
 
-## 🏗️ Структура проекта
+## 📁 Структура проекта
 
 ```
 src/
-├── app/                    # App Router страницы
-│   ├── products/          # Страница продуктов
-│   ├── translate/         # Страница переводчика
+├── app/                    # Next.js App Router
 │   ├── layout.tsx         # Корневой layout
-│   └── page.tsx           # Главная страница
+│   ├── page.tsx           # Главная страница
+│   ├── products/          # Страницы товаров
+│   ├── search/            # Поиск
+│   └── wishlist/          # Избранное
 ├── components/            # React компоненты
-│   ├── ui/               # ShadCN UI компоненты
-│   ├── ApolloWrapper.tsx # Apollo Provider
-│   ├── Cart.tsx          # Компонент корзины
-│   └── ProductCard.tsx   # Карточка продукта
-├── lib/                  # Утилиты и конфигурация
-│   ├── apolloClient.ts   # Apollo Client настройка
-│   ├── graphql/          # GraphQL запросы
-│   └── langgraph/        # LangGraph workflows
-├── store/                # Zustand stores
-│   └── cart.ts           # Store корзины
-└── types/                # TypeScript типы
-    └── product.ts        # Типы продуктов
+│   ├── Header.tsx         # Шапка сайта
+│   ├── MiniCart.tsx       # Мини-корзина
+│   ├── MiniWishlist.tsx   # Мини-избранное
+│   ├── search/            # Компоненты поиска
+│   └── ui/                # UI компоненты
+├── lib/                   # Утилиты
+│   ├── fonts.ts           # Шрифты
+│   ├── graphql-client.ts  # GraphQL клиент
+│   └── utils.ts           # Общие утилиты
+├── store/                 # Zustand сторы
+│   ├── cart.ts            # Корзина
+│   ├── wishlist.ts        # Избранное
+│   └── search.ts          # Поиск
+└── types/                 # TypeScript типы
 ```
 
-## 🔧 Конфигурация
+## 🔍 Поиск
 
-### Apollo Client
-Настроен для работы с WPGraphQL endpoint: `https://vitamino.local/graphql`
+### GraphQL запросы
+- Интеграция с WooCommerce GraphQL
+- Автодополнение и история поиска
+- Fallback на mock данные при недоступности API
 
-### Zustand Store
-Корзина с персистентностью в localStorage:
-- Добавление/удаление товаров
-- Изменение количества
-- Подсчет общей стоимости
+### Mock данные
+- 6 тестовых товаров и категорий
+- Полная функциональность поиска
+- Голосовой поиск
 
-### LangGraph
-Workflow для перевода описаний продуктов:
-- Поддержка множества языков
-- Сохранение состояния
-- Обработка ошибок
+## 🛒 Корзина и избранное
 
-## 📱 Функциональность
+### Zustand сторы
+- **cart.ts** - управление корзиной
+- **wishlist.ts** - управление избранным
+- **search.ts** - состояние поиска
 
-### Главная страница
-- Современный дизайн с градиентами
-- Секции с преимуществами
-- Навигация по разделам
+### Компоненты
+- **MiniCart** - мини-корзина в шапке
+- **MiniWishlist** - мини-избранное в шапке
+- **Cart** - полная корзина
+- **Wishlist** - страница избранного
 
-### Страница продуктов
-- Загрузка продуктов через GraphQL
-- Адаптивная сетка карточек
-- Интеграция с корзиной
-- Обработка состояний загрузки
+## 📱 Адаптивность
 
-### AI Агент для анализа продуктов
-- **Анализ качества** описаний продуктов
-- **Перевод** на разные языки (узбекский, английский, корейский, японский)
-- **Генерация рекомендаций** по улучшению маркетинга
-- **Многошаговый workflow** с сохранением состояния
-- **Персистентность** результатов между сессиями
+### Desktop
+- Полная шапка с логотипом, поиском, корзиной
+- Боковые панели для корзины
+- Grid layout для товаров
 
-### Корзина
-- Добавление/удаление товаров
-- Изменение количества
-- Подсчет стоимости
-- Персистентность данных
+### Mobile
+- Двухрядная шапка (логотип + поиск)
+- Drawer для корзины
+- Свайп-навигация
 
-## 🌐 API Endpoints
+## 🎨 Кастомизация
 
-- **GraphQL**: `https://vitamino.local/graphql`
-- **Продукты**: `GET /products`
-- **AI Агент**: `POST /api/translate` - Анализ и обработка продуктов
+### Цвета в TailwindCSS
+```ts
+// tailwind.config.ts
+colors: {
+  vitacyan: { DEFAULT: "#009FE3", ... },
+  vitacrimson: { DEFAULT: "#f62658", ... },
+  vitablue: { DEFAULT: "#265bf6", ... }
+}
+```
 
-## 🎨 UI/UX
+### Шрифты
+```ts
+// src/lib/fonts.ts
+export const ttNeoris = localFont({
+  src: [
+    { path: '../app/fonts/TT-Neoris-Regular.woff2', weight: '400' },
+    { path: '../app/fonts/TT-Neoris-Medium.woff2', weight: '500' },
+    { path: '../app/fonts/TT-Neoris-DemiBold.woff2', weight: '600' }
+  ],
+  variable: '--font-tt-neoris'
+})
+```
 
-- **Responsive Design** - Адаптивный дизайн
-- **Material Design Icons** - Современные иконки
-- **Smooth Animations** - Плавные анимации
-- **Accessibility** - Доступность
+## 🔧 Разработка
 
-## 🔒 Безопасность
-
-- Валидация типов TypeScript
-- Обработка ошибок GraphQL
-- Безопасные HTTP запросы
-- Валидация пользовательского ввода
-
-## 📈 Производительность
-
-- Server-Side Rendering (SSR)
-- Static Site Generation (SSG)
-- Image Optimization
-- Code Splitting
-- Apollo Client Caching
-
-## 🚀 Развертывание
-
+### Команды
 ```bash
-# Сборка проекта
-pnpm build
+# Разработка
+npm run dev
 
-# Запуск продакшен сервера
-pnpm start
+# Сборка
+npm run build
+
+# Линтинг
+npm run lint
+
+# Типы
+npm run type-check
 ```
 
-## 📝 Лицензия
+### Структура компонентов
+- Все компоненты в `src/components/`
+- UI компоненты в `src/components/ui/`
+- Сторонние компоненты в `src/components/`
 
-MIT License
+## 📄 Лицензия
 
-## 👥 Команда
+MIT License - см. файл [LICENSE](LICENSE)
 
-VITAMINO Development Team
+## 🤝 Вклад в проект
+
+1. Fork репозитория
+2. Создайте feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit изменения (`git commit -m 'Add amazing feature'`)
+4. Push в branch (`git push origin feature/amazing-feature`)
+5. Создайте Pull Request
+
+## 📞 Поддержка
+
+- **GitHub Issues**: [Создать issue](https://github.com/darxancafe/vitamino-storefront/issues)
+- **Email**: support@vitamino.uz
+- **Telegram**: @vitamino_support
 
 ---
 
-**Примечание**: Убедитесь, что GraphQL endpoint `https://vitamino.local/graphql` доступен и настроен для работы с WooCommerce продуктами.
+**VITAMINO Storefront** - современный интернет-магазин витаминов и БАДов 🛍️✨
